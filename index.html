@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 1 Front End - NEO Telemetri</title>
+    <style>
+        /* --- 1. STRUKTUR DASAR & CSS (Desain Bebas & Kreatif) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .bio-text {
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .input-section {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 24px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        li {
+            background: #e9ecef;
+            padding: 8px 12px;
+            margin-top: 5px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #495057;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h2>Dashboard Interaktif</h2>
+
+        <div class="card" id="bioCard">
+            <p>Klik tombol di bawah untuk melihat biodata.</p>
+            <div id="bioDisplay" class="blue-text"></div>
+        </div>
+
+        <button id="btnShowBio">Tampilkan Bio</button>
+        <button id="btnChangeBg">Ubah Warna Kartu</button>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <div class="input-section">
+            <label for="textInput" style="font-weight: bold; display: block; margin-bottom: 5px;">Tambah Catatan/Daftar:</label>
+            <input type="text" id="textInput" placeholder="Ketik sesuatu di sini...">
+            <button id="btnAddList" style="width: 100%; margin: 0;">Tambah ke Daftar</button>
+            
+            <ul id="dynamicList">
+                </ul>
+        </div>
+    </div>
+
+    <script>
+        // Menggunakan let/const untuk deklarasi variabel (Syarat 3)
+        const btnShowBio = document.getElementById('btnShowBio');
+        const btnChangeBg = document.getElementById('btnChangeBg');
+        const btnAddList = document.getElementById('btnAddList');
+        
+        const bioDisplay = document.getElementById('bioDisplay');
+        const bioCard = document.getElementById('bioCard');
+        const textInput = document.getElementById('textInput');
+        const dynamicList = document.getElementById('dynamicList');
+
+        // Array warna untuk fitur manipulasi background
+        const colors = ['#ffe3e3', '#d3f9d8', '#e7f5ff', '#fff3bf', '#f3d9fa'];
+        let colorIndex = 0;
+
+        // --- FITUR 1: Tampilkan Data/Bio secara Dinamis ---
+        function showBiodata() {
+            // Silakan ganti nama dan informasi di bawah ini sesuai data kamu
+            const nama = "M. Habib Alhabsyi";
+            const info = "Management '24 - Universitas Andalas";
+            
+            bioDisplay.innerHTML = `<p class="bio-text">Halo! Nama saya ${nama}<br><span style="color:#555; font-weight:normal;">${info}</span></p>`;
+        }
+
+        // --- FITUR 2: Manipulasi Sederhana (Mengubah Warna Background Kartu) ---
+        function changeCardBackground() {
+            bioCard.style.backgroundColor = colors[colorIndex];
+            // Logika biar pilihan warnanya berputar (looping)
+            colorIndex = (colorIndex + 1) % colors.length;
+        }
+
+        // --- FITUR 3: Interaksi Input/Daftar (Tambah Teks ke List secara Dinamis) ---
+        function addTextToList() {
+            const inputValue = textInput.value.trim();
+
+            if (inputValue === "") {
+                alert("Kolom input tidak boleh kosong!");
+                return;
+            }
+
+            // Membuat elemen 'li' baru
+            const newLi = document.createElement('li');
+            newLi.textContent = inputValue;
+
+            // Memasukkan 'li' baru ke dalam daftar 'ul'
+            dynamicList.appendChild(newLi);
+
+            // Mengosongkan kembali kolom input setelah berhasil ditambah
+            textInput.value = "";
+        }
+
+        // --- EVENT LISTENER (Syarat 3 Menggunakan addEventListener) ---
+        btnShowBio.addEventListener('click', showBiodata);
+        btnChangeBg.addEventListener('click', changeCardBackground);
+        btnAddList.addEventListener('click', addTextToList);
+
+        // Bonus: Bisa tambah list dengan menekan tombol 'Enter' pada keyboard
+        textInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addTextToList();
+            }
+        });
+    </script>
+const nama = "M.Habib Alhabsyi";
+const info = "Manajemen 24 - Universitas Andalas";
